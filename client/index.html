@@ -42,6 +42,41 @@
             <p id="login-error"></p>                                            <!-- error messages go here -->
             <button type="submit">Log In</button>
         </form>
+
+        <!-- Link to switch to the sign-up form -->
+        <p class="switch-auth">
+            Don't have an account?
+            <a href="#" id="show-signup">Sign up</a>   <!-- clicking this shows the sign-up form -->
+        </p>
+
+    </section>
+
+    <!-- The sign-up form (hidden until someone clicks "Sign up") -->
+    <section id="signup-section" class="login-section" hidden>
+        <h2>Create Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="signup-name">Name</label>
+                <input type="text" id="signup-name" name="name" required>             <!-- their name -->
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" name="email" required>          <!-- their email -->
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" name="password"
+                    minlength="8" required>                                        <!-- at least 8 characters -->
+            </div>
+            <p id="signup-error"></p>                                                <!-- error messages go here -->
+            <button type="submit">Create Account</button>
+        </form>
+
+        <!-- Link to switch back to the login form -->
+        <p class="switch-auth">
+            Already have an account?
+            <a href="#" id="show-login">Log in</a>    <!-- clicking this shows the login form -->
+        </p>
     </section>
 
     <main id="app" hidden>   <!-- the ticket app, hidden until someone logs in -->

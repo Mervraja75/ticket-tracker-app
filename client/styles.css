@@ -215,7 +215,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* Red error text under the login form */
-#login-error {
+#login-error, #signup-error {
     color: red;
     font-size: 13px;
     margin: 0;
@@ -227,6 +227,13 @@ input:focus, textarea:focus, select:focus {
     justify-content: center; /* centered */
     align-items: center;     /* lined up vertically */
     gap: 12px;               /* space between name and button */
+}
+
+/* The "Don't have an account? Sign up" line */
+.switch-auth {
+    text-align: center;   /* centered under the form */
+    font-size: 14px;      /* a bit smaller than normal text */
+    margin-top: 16px;     /* space from the form */
 }
 
 

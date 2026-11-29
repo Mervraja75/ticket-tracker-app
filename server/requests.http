@@ -284,6 +284,6 @@ Content-Type: application/json
 
 {
     "name": "Demo User",
-    "email": "demo@tickettracker.com",
-    "password": "pick-a-new-password"
+    "email": "test@tickettracker.com",
+    "password": "TestMe2026!"
 }

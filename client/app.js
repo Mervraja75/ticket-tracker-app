@@ -147,6 +147,7 @@ function showApp() {
     document.querySelector("#login-section").hidden = true;  // hide the login form
     document.querySelector("#app").hidden = false;           // show the ticket app
     document.querySelector("#user-bar").hidden = false;      // show the name + Log out bar
+    document.querySelector("#signup-section").hidden = true;  // hide the sign-up form
     document.querySelector("#user-name").textContent =
         `${currentUser.name} (${currentUser.role})`;         // like "Test User (tech)"
 }
@@ -156,6 +157,15 @@ function showLogin() {
     document.querySelector("#login-section").hidden = false; // show the login form
     document.querySelector("#app").hidden = true;            // hide the ticket app
     document.querySelector("#user-bar").hidden = true;       // hide the name + Log out bar
+    document.querySelector("#signup-section").hidden = true;  // hide the sign-up form
+}
+
+// Show the sign-up form (when someone clicks "Sign up")
+function showSignup() {
+    document.querySelector("#login-section").hidden = true;   // hide the login form
+    document.querySelector("#signup-section").hidden = false; // show the sign-up form
+    document.querySelector("#app").hidden = true;             // hide the ticket app
+    document.querySelector("#user-bar").hidden = true;        // hide the name + Log out bar
 }
 
 // Build the headers for every ticket request: "it's JSON" + "here's my keycard"
@@ -164,6 +174,31 @@ function authHeaders() {
         "Content-Type": "application/json",     // the body (if any) is JSON
         "Authorization": `Bearer ${token}`,     // show the keycard 🪪
     };
+}
+
+// Log in with an email + password.
+// Gives back an error message, or "" (empty) if it worked.
+async function logIn(email, password) {
+    const response = await fetch(`${AUTH_URL}/login`, {                 // send to the login window
+        method: "POST",                                                 // POST = send something
+        headers: { "Content-Type": "application/json" },                // it's JSON (no keycard yet!)
+        body: JSON.stringify({ email: email, password: password }),     // pack it as text
+    });
+
+    const data = await response.json();                                 // open the server's reply
+
+    if (!response.ok) {                                                 // didn't work?
+        return data.error;                                              // give back the server's message
+    }
+
+    token = data.token;                                                 // keep the keycard 🪪
+    currentUser = data.user;                                            // remember who logged in
+    localStorage.setItem("token", token);                               // keycard in your pocket 👖
+    localStorage.setItem("user", JSON.stringify(currentUser));          // remember the user too
+
+    showApp();                                                          // switch to the ticket app
+    await loadTickets();                                                // get the tickets
+    return "";                                                          // "" = no error, it worked!
 }
 
 // Log out: throw away the keycard and go back to the login form
@@ -246,28 +281,54 @@ loginForm.addEventListener("submit", async function (event) {            // asyn
     const password = document.querySelector("#login-password").value;    // what they typed
     const loginError = document.querySelector("#login-error");           // where errors go
 
-    const response = await fetch(`${AUTH_URL}/login`, {                  // send to the login window
-        method: "POST",                                                  // POST = send something
-        headers: { "Content-Type": "application/json" },                 // just "it's JSON" (no keycard yet)
-        body: JSON.stringify({ email: email, password: password }),      // pack it as text
+    const errorText = await logIn(email, password);   // try to log in (the shared function does the work)
+    loginError.textContent = errorText;               // show the error message, or nothing if it worked
+
+    if (errorText === "") {                           // "" means no error = it worked
+        loginForm.reset();                            // empty the login boxes
+    }
+});
+
+// "Sign up" link → show the sign-up form
+document.querySelector("#show-signup").addEventListener("click", function (event) {
+    event.preventDefault();   // stop the link's normal jump (href="#")
+    showSignup();             // switch to the sign-up form
+});
+
+// Sign-up form: create the account, then log in automatically
+const signupForm = document.querySelector("#signup-form");               // find the sign-up form
+signupForm.addEventListener("submit", async function (event) {           // async = this function can wait
+    event.preventDefault();                                              // stop the page reload
+
+    const name = document.querySelector("#signup-name").value;           // what they typed
+    const email = document.querySelector("#signup-email").value;         // what they typed
+    const password = document.querySelector("#signup-password").value;   // what they typed
+    const signupError = document.querySelector("#signup-error");         // where errors go
+
+    // 1. Create the account
+    const response = await fetch(`${AUTH_URL}/register`, {               // send to the sign-up window
+        method: "POST",                                                  // POST = create something new
+        headers: { "Content-Type": "application/json" },                 // it's JSON
+        body: JSON.stringify({ name: name, email: email, password: password }), // pack it as text
     });
 
     const data = await response.json();                                  // open the server's reply
 
-    if (!response.ok) {                                                  // not a success (like 401)?
-        loginError.textContent = data.error;                             // show the server's message
+    if (!response.ok) {                                                  // didn't work? (like 409 = email taken)
+        signupError.textContent = data.error;                            // show the server's message
         return;                                                          // stop here
     }
 
-    token = data.token;                                                  // keep the keycard 🪪
-    currentUser = data.user;                                             // remember who logged in
-    localStorage.setItem("token", token);                                // put the keycard in your pocket
-    localStorage.setItem("user", JSON.stringify(currentUser));           // remember the user too
+    // 2. It worked! Log them in automatically
+    signupError.textContent = "";                                        // clear old errors
+    signupForm.reset();                                                  // empty the sign-up boxes
+    signupError.textContent = await logIn(email, password);              // log in (shows an error only if it fails)
+});
 
-    loginError.textContent = "";                                         // clear old errors
-    loginForm.reset();                                                   // empty the login boxes
-    showApp();                                                           // switch to the ticket app
-    await loadTickets();                                                 // get the tickets
+// "Log in" link → show the login form
+document.querySelector("#show-login").addEventListener("click", function (event) {
+    event.preventDefault();   // stop the link's normal jump
+    showLogin();              // switch back to the login form
 });
 
 // Log out button: throw away the keycard
