@@ -17,6 +17,7 @@
 - <feature 3, e.g. login with hashed passwords and JWT>
 - <feature 4, e.g. roles: requesters vs. techs>
 - <feature 5, e.g. responsive design for phones>
+- <feature 6, e.g. Sign up and log in, with automatic login after creating an account>
 
 ## 🛠️ Tech Stack
 - **Frontend:** <...>

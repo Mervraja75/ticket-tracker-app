@@ -207,14 +207,14 @@ input:focus, textarea:focus, select:focus {
 
 */
 
-/* The login box: narrow and centered */
+/* The login / sign-up box: narrow and centered */
 .login-section {
     max-width: 400px;   /* don't get wider than this */
     margin: 40px auto;  /* 40px space on top, and "auto" left/right = centered */
     padding: 0 15px;    /* a little side space on phones */
 }
 
-/* Red error text under the login form */
+/* Red error text under the login and sign-up forms */
 #login-error, #signup-error {
     color: red;
     font-size: 13px;
@@ -236,6 +236,67 @@ input:focus, textarea:focus, select:focus {
     margin-top: 16px;     /* space from the form */
 }
 
+/* The "How to try it" box: colors, stripe, and spacing inside */
+.help-box {
+    padding: 15px 20px;              /* space inside the box */
+    background-color: #eef3ff;       /* a very light blue */
+    border-left: 4px solid #003daf;  /* a blue stripe on the left, using your accent color */
+    border-radius: 8px;              /* rounded corners, like your cards */
+    font-size: 14px;                 /* a bit smaller than normal text */
+}
+
+/* The box's title */
+.help-box h3 {
+    margin: 0 0 8px;               /* no space on top, a little below */
+    font-size: 16px;
+}
+
+/* The numbered list */
+.help-box ol {
+    margin: 0 0 8px;               /* tidy spacing */
+    padding-left: 20px;            /* room for the numbers */
+}
+
+/* The waiting note */
+.help-note {
+    margin: 0;                     /* no extra space */
+    color: #444;                   /* slightly softer text */
+}
+
+/* ✨ NEW: Three columns [left space] [form] [right space], so the form stays centered */
+.auth-area {
+    display: grid;                          /* turn on CSS Grid */
+    grid-template-columns: 1fr 400px 1fr;   /* left side | 400px form | right side */
+    gap: 30px;                              /* space between columns */
+    align-items: start;                     /* line everything up at the top */
+    margin: 40px auto;                      /* space above and below */
+    padding: 0 15px;                        /* a little space at the screen edges */
+}
+
+/* ✨ NEW: The help box goes in the LEFT column, next to the form */
+.auth-area .help-box {
+    grid-column: 1;          /* column 1 = left */
+    grid-row: 1;             /* same row as the form */
+    justify-self: end;       /* slide to the right edge of its column, next to the form */
+    max-width: 320px;        /* don't let it get too wide */
+    margin-top: 65px;        /* ✨ NEW: push it down a little */
+}
+
+/* ✨ NEW: The sign-up / login form goes in the MIDDLE column */
+.auth-area .login-section {
+    grid-column: 2;          /* column 2 = center */
+    grid-row: 1;             /* same row as the help box */
+    max-width: none;         /* the column already sets the width (400px) */
+    margin: 0;               /* the grid handles spacing now */
+    padding: 0;              /* the grid handles spacing now */
+}
+
+/* A button that's waiting can't be clicked, so make it look faded */
+button:disabled {
+    opacity: 0.6;       /* a little see-through */
+    cursor: wait;       /* the "waiting" mouse cursor ⏳ */
+}
+
 
 @media (max-width: 768px) {
     /* rules here only apply when the screen is 768px wide or less */
@@ -243,5 +304,18 @@ input:focus, textarea:focus, select:focus {
         flex-direction: column;
         align-items: stretch;
         padding: 15px;
+    }
+
+    /* ✨ NEW: On small screens, one column: help box on top, form below */
+    .auth-area {
+        grid-template-columns: 1fr;   /* just one column */
+    }
+
+    .auth-area .help-box,
+    .auth-area .login-section {
+        grid-column: 1;               /* everything in the single column */
+        grid-row: auto;               /* stack in order: help box, then form */
+        justify-self: stretch;        /* full width */
+        max-width: none;
     }
 }

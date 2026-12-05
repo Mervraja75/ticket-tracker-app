@@ -1,104 +1,114 @@
-<!DOCTYPE html> <!-- tells the browser this is a modern HTML page -->
-<html lang="en"> <!-- root of the page, sets the lang to ENGLISH -->
+<!DOCTYPE html>                <!-- tells the browser this is a modern HTML page -->
+<html lang="en">               <!-- root of the page, language is English -->
 
 <head>
-    <meta charset="UTF-8"> <!-- supports all characters, incl. emojis -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- makes the page scale correctly on phones -->
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">     <!-- supports all characters, including emojis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- scales correctly on phones -->
     <title>Ticket Tracker App</title>
-    <script src="app.js" defer></script>
-    <!--Why defer? The browser reads HTML from top to bottom. 
-    Without defer, the script would run before the page body exists, 
-    so it couldn’t find the form or cards. defer means “download now, 
-    but run it after the HTML has loaded.”-->
-
+    <link rel="stylesheet" href="styles.css">   <!-- must match the CSS file's exact name -->
+    <script src="app.js" defer></script>        <!-- defer = run AFTER the HTML has loaded -->
 </head>
-
-
 
 <body>
     <header>
         <h1>Ticket Tracker</h1>
         <!-- Shows who is logged in, plus a Log out button (hidden until logged in) -->
         <div id="user-bar" hidden>
-            <span id="user-name"></span>                         <!-- the user's name goes here -->
-            <button id="logout-btn" type="button">Log out</button> <!-- logs out -->
+            <span id="user-name"></span>                           <!-- the user's name goes here -->
+            <button id="logout-btn" type="button">Log out</button>  <!-- logs out -->
         </div>
     </header>
 
-    <!-- The login form (shown when nobody is logged in) -->
-    <section id="login-section" class="login-section">
-        <h2>Log In</h2>
-        <form id="login-form">
-            <div class="form-group">
-                <label for="login-email">Email</label>
-                <input type="email" id="login-email" name="email" required>       <!-- email box -->
-            </div>
-            <div class="form-group">
-                <label for="login-password">Password</label>
-                <input type="password" id="login-password" name="password" required> <!-- shows dots instead of letters -->
-            </div>
-            <p id="login-error"></p>                                            <!-- error messages go here -->
-            <button type="submit">Log In</button>
-        </form>
+    <!-- Holds the help box (left) and the sign-up/login forms (right) -->
+    <div class="auth-area">
 
-        <!-- Link to switch to the sign-up form -->
-        <p class="switch-auth">
-            Don't have an account?
-            <a href="#" id="show-signup">Sign up</a>   <!-- clicking this shows the sign-up form -->
-        </p>
+        <!-- How to try the app (shown only when logged out) -->
+        <div id="help-box" class="help-box">
+            <h3>👋 How to try it</h3>
+            <ol>                                                   <!-- ol = a numbered list -->
+                <li><strong>Create an account</strong> using the form.
+                    Use a made-up name, email, and password (8+ characters).</li>  <!-- ✨ NEW -->
+                <li><strong>Submit a ticket</strong> and try the search and filters!</li> <!-- ✨ NEW -->
+                <li><strong>Already have an account?</strong> Click <em>Log in</em> under the form.</li> <!-- ✨ NEW -->
+            </ol>
+            <p class="help-note">
+                ⏳ <strong>The first login can take up to a minute.</strong>
+                This app runs on a free server that sleeps when nobody is using it,
+                so it needs a moment to wake up.
+            </p>
+        </div>
 
-    </section>
-
-    <!-- The sign-up form (hidden until someone clicks "Sign up") -->
-    <section id="signup-section" class="login-section" hidden>
-        <h2>Create Account</h2>
-        <form id="signup-form">
-            <div class="form-group">
-                <label for="signup-name">Name</label>
-                <input type="text" id="signup-name" name="name" required>             <!-- their name -->
-            </div>
-            <div class="form-group">
-                <label for="signup-email">Email</label>
-                <input type="email" id="signup-email" name="email" required>          <!-- their email -->
-            </div>
-            <div class="form-group">
-                <label for="signup-password">Password</label>
-                <input type="password" id="signup-password" name="password"
-                    minlength="8" required>                                        <!-- at least 8 characters -->
-            </div>
-            <p id="signup-error"></p>                                                <!-- error messages go here -->
-            <button type="submit">Create Account</button>
-        </form>
-
-        <!-- Link to switch back to the login form -->
-        <p class="switch-auth">
-            Already have an account?
-            <a href="#" id="show-login">Log in</a>    <!-- clicking this shows the login form -->
-        </p>
-    </section>
-
-    <main id="app" hidden>   <!-- the ticket app, hidden until someone logs in -->
-        <section class="form-section">
-            <!--TICKET FORM-->
-            <h2>New Ticket</h2>
-            <form id="ticket-form">   <!-- the New Ticket form, now with its own id -->
-
+        <!-- The sign-up form (shown FIRST, so new visitors can start right away) -->
+        <section id="signup-section" class="login-section">        <!-- ✨ NEW: no "hidden", so it shows first -->
+            <h2>Create Account</h2>
+            <form id="signup-form">
                 <div class="form-group">
-                    <!--TITLE-->
+                    <label for="signup-name">Name</label>
+                    <input type="text" id="signup-name" name="name" required>            <!-- their name -->
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" required>         <!-- their email -->
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password"
+                        minlength="8" required>                                        <!-- at least 8 characters -->
+                </div>
+                <p id="signup-error"></p>                                               <!-- error messages go here -->
+                <button type="submit">Create Account</button>
+            </form>
+
+            <!-- Link to switch to the login form -->
+            <p class="switch-auth">
+                Already have an account?
+                <a href="#" id="show-login">Log in</a>    <!-- shows the login form -->
+            </p>
+        </section>
+
+        <!-- The login form (hidden until someone clicks "Log in") -->
+        <section id="login-section" class="login-section" hidden>  <!-- ✨ NEW: "hidden" added -->
+            <h2>Log In</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" required>          <!-- email box -->
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required> <!-- shows dots, not letters -->
+                </div>
+                <p id="login-error"></p>                                               <!-- error messages go here -->
+                <button type="submit">Log In</button>
+            </form>
+
+            <!-- Link to switch to the sign-up form -->
+            <p class="switch-auth">
+                Don't have an account?
+                <a href="#" id="show-signup">Sign up</a>   <!-- shows the sign-up form -->
+            </p>
+        </section>
+
+    </div>  <!-- closes the auth-area -->
+
+    <!-- The ticket app (hidden until someone logs in) -->
+    <main id="app" hidden>
+
+        <!-- LEFT: the New Ticket form -->
+        <section class="form-section">
+            <h2>New Ticket</h2>
+            <form id="ticket-form">
+                <div class="form-group">
                     <label for="title">Title</label>
                     <input type="text" id="title" name="title" placeholder="e.g. Printer not working">
                 </div>
 
                 <div class="form-group">
-                    <!--DESCRIPTION-->
                     <label for="description">Description</label>
                     <textarea id="description" name="description"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <!--PRIORITY-->
                     <label for="priority">Priority</label>
                     <select id="priority" name="priority">
                         <option value="low">Low</option>
@@ -108,7 +118,6 @@
                 </div>
 
                 <div class="form-group">
-                    <!--CATEGORY-->
                     <label for="category">Category</label>
                     <select id="category" name="category">
                         <option value="hardware">Hardware</option>
@@ -118,32 +127,32 @@
                     </select>
                 </div>
 
-                <!--DAY 18: FORM VALIDATION-->
-                <!--STEP 1-->
-                <p id="form-error"></p>
-
+                <p id="form-error"></p>                  <!-- validation errors go here -->
                 <button type="submit">Submit Ticket</button>
             </form>
         </section>
 
-        <!--Ticket Section-->
+        <!-- RIGHT: the ticket list -->
         <section class="list-section">
             <h2>Tickets</h2>
+
+            <!-- Search box + status filter -->
             <div class="filter-bar">
-                <!--FILTER BAR-->
                 <input type="search" id="search" placeholder="Search by title..." aria-label="Search tickets">
                 <select id="status-filter" aria-label="Filter by status">
                     <option value="all">All</option>
                     <option value="open">Open</option>
-                    <option value="in-progress">In-Progress</option>
+                    <option value="in-progress">In Progress</option>
                     <option value="closed">Closed</option>
                 </select>
             </div>
+
+            <!-- JavaScript builds the ticket cards in here -->
             <div id="ticket-list"></div>
 
-            <!-- 
-            - THESE CARDS ARE HARDCODED AND ALREADY IN JS FILE
-            - NOT DELETING, BUT COMMENTING FOR RESEARCH PURPOSES
+            <!--
+            OLD HARD-CODED CARDS (Day 6), kept for reference.
+            JavaScript builds the cards now, so these stay commented out.
             <article class="ticket-card">
                 <h3>Printer Not Working</h3>
                 <p>My printer is not printing my document from my Gmail.</p>
@@ -151,24 +160,7 @@
                 <span class="badge status-open">Open</span>
                 <time datetime="2026-10-15">Oct 15, 2026</time>
             </article>
-
-            <article class="ticket-card">
-                <h3>Wi-Fi Not Working</h3>
-                <p>My phone and laptop are not able to connect to the Wi-Fi.</p>
-                <span class="badge priority-medium">Medium</span>
-                <span class="badge status-in-progress">In Progress</span>
-                <time datetime="2026-10-15">Oct 15, 2026</time>
-            </article>
-
-            <article class="ticket-card">
-                <h3>Password not Working</h3>
-                <p>My password is not working when I tried to log in.</p>
-                <span class="badge priority-low">Low</span>
-                <span class="badge status-closed">Closed</span>
-                <time datetime="2026-10-14">Oct 14, 2026</time>
-            </article>
             -->
-
         </section>
 
     </main>
